@@ -1,17 +1,28 @@
 from turtle import *
-from math import sin, cos, pow, radians
+from math import sin, pow, radians
+import cos_turtle
 
 angle_sin = 60
 my_sin = sin(radians(angle_sin))
 
-def draw_part(my_sin, t):
+chercher = Turtle()
+
+def draw_triangle(my_sin, t):
     hypo = pow(15, 2)
     opposite = hypo * my_sin
+    adj = hypo * cos_turtle.other_cos
     t.color("purple")
     t.forward(opposite)
     t.left(150)
     t.forward(hypo)
+    t.setheading(-90)
+    t.forward(adj)
+
+draw_triangle(my_sin, chercher)
+
+done()
 
 if __name__ == "__main__":
-    formula = pow(my_sin, 2) + pow(cos(radians(angle_sin)), 2)
-    print(formula)
+    other_cos_sqr = 1 - pow(my_sin, 2)
+    print(f"cos^2(60) = {other_cos_sqr}\n"
+          f"sin^2(60) = {pow(my_sin, 2)}")
